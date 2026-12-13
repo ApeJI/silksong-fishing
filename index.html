@@ -50,6 +50,30 @@ dialog::backdrop{background:#010a10d9;backdrop-filter:blur(4px)}body:has(dialog[
 .page .cards{grid-auto-rows:1fr}.page .name{display:flex;align-items:center;justify-content:center;min-height:3.6em;margin-top:1px}.page .catch{padding-bottom:2px}.page .name{display:block;align-content:center;letter-spacing:-.15px}.page .catch img{margin-top:8px}.toast{max-width:min(94vw,480px)}
 @media(min-width:1101px){.page .catch img{height:56px}.page .name{font-size:11px}}
 @media(max-width:560px){.page .name{font-size:clamp(9.5px,2.77vw,12px)}.page .where{min-height:34px}}
+
+.channel-bar,.channels,.channels a{display:flex;align-items:center}
+.channel-bar{gap:18px;white-space:nowrap}
+.channels{gap:5px}
+.channels:before{content:"";height:19px;width:1px;background:#38525e;margin-right:5px}
+.channels a{justify-content:center;gap:7px;min-height:40px;padding:0 9px;border-radius:8px;color:#c1d3da;font-size:13px;font-weight:700;text-decoration:none}
+.channels a:hover,.channels a:focus-visible{background:#ffffff0b;color:#f5fbff}
+.channels svg{stroke:none;fill:currentColor;width:19px;height:19px}
+.channels .twitch{color:#bb98ff}
+.channels .youtube{width:21px;color:#ff364a}
+@media(max-width:620px){
+.channel-bar{gap:10px}.channels{gap:0}.channels:before{margin-right:4px}
+.channels a{padding:0;width:41px;height:42px}.channels span{display:none}
+}
+@media(max-width:420px){
+.top{gap:5px}.top .actions{gap:10px;white-space:nowrap}.channel-bar{gap:5px}.channels:before{display:none}
+.channels a{width:36px}.brand{gap:3px}.brand svg{width:21px}
+}
+@media(max-width:379px){
+.top .brand svg{display:none}.top .minor{font-size:11px}.top .actions{gap:8px}
+}
+@media(max-width:340px){
+.channels a{width:33px}.channel-bar{gap:3px}.top{gap:2px}.top .actions{gap:6px}
+}
 </style></head>
 <body>
 <svg aria-hidden="true" style="position:absolute;width:0;height:0"><defs>
@@ -71,7 +95,16 @@ dialog::backdrop{background:#010a10d9;backdrop-filter:blur(4px)}body:has(dialog[
 <symbol id="up" viewBox="0 0 24 24"><path d="M5 12l7-7 7 7M12 5v15"/></symbol>
 </defs></svg>
 <div class="wrap">
-<header class="top"><div class="brand"><svg><use href="#hook"/></svg><b>ApeJI<i>tv</i></b></div>
+<header class="top"><div class="channel-bar">
+<div class="brand"><svg><use href="#hook"/></svg><b>ApeJI<i>tv</i></b></div>
+<nav class="channels" aria-label="Каналы ApeJItv">
+<a href="https://www.twitch.tv/apeji" target="_blank" rel="noopener noreferrer" aria-label="ApeJI на Twitch, откроется в новой вкладке" title="Twitch · ApeJI">
+<svg aria-hidden="true" class="twitch" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M5 1h18v13l-6 6h-4l-3.5 3.5H6.7V20H1V5zm1.5 1.8v12.7h4V19l3.5-3.5h3.1l4.1-4.1V2.8z"/><path d="M11 6h2v5h-2zm5 0h2v5h-2z"/></svg>
+<span>Twitch</span></a>
+<a href="https://www.youtube.com/@ApeJI4uk" target="_blank" rel="noopener noreferrer" aria-label="ApeJItv на YouTube, откроется в новой вкладке" title="YouTube · ApeJItv">
+<svg aria-hidden="true" class="youtube" viewBox="0 0 24 24"><path d="M23.5 6.4a3 3 0 0 0-2.1-2.1C19.5 3.8 12 3.8 12 3.8s-7.5 0-9.4.5A3 3 0 0 0 .5 6.4C0 8.3 0 12 0 12s0 3.7.5 5.6a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1C24 15.7 24 12 24 12s0-3.7-.5-5.6Z"/><path fill="#fff" d="M9.6 8.3v7.4l6.5-3.7Z"/></svg>
+<span>YouTube</span></a>
+</nav></div>
 <div class="actions"><button class="minor" data-act="help"><svg><use href="#help"/></svg>Как ловить</button><button class="minor" data-act="save"><svg><use href="#save"/></svg>Мой прогресс</button></div></header>
 <section class="mast"><div class="hero"><div class="eyebrow">Hollow Knight · Море скорби</div><h1>Рыбалка в Silksong</h1><p>Отмечай улов по иконкам. Нажми на метку под рыбой, чтобы найти водоёмы на карте.</p></div>
 <div class="plate" aria-hidden="true"><svg viewBox="0 0 180 140"><path d="M8 90Q24 77 40 90T72 90T104 90T136 90T168 90 M20 107Q33 97 46 107T72 107T98 107T124 107T150 107 M44 121Q55 113 66 121T88 121T110 121T132 121"/><circle cx="137" cy="29" r="6"/><circle cx="145" cy="14" r="3"/><circle cx="26" cy="54" r="4"/><circle cx="18" cy="41" r="2"/></svg><img id="art1" alt=""><img id="art2" alt=""></div>
