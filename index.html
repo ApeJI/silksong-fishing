@@ -74,6 +74,14 @@ dialog::backdrop{background:#010a10d9;backdrop-filter:blur(4px)}body:has(dialog[
 @media(max-width:340px){
 .channels a{width:33px}.channel-bar{gap:3px}.top{gap:2px}.top .actions{gap:6px}
 }
+#visit-choice{display:flex;align-items:center;gap:12px 24px;padding:14px 18px;border:1px solid #305354;border-radius:14px;background:#0c242c;margin:0 0 18px}
+#visit-choice p{font-size:13px;line-height:1.55;flex:1}
+#visit-choice strong,#visit-choice a{color:var(--accent)}
+#visit-choice .actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}
+#visit-choice .ctl{color:var(--fg);border-color:#47716f;background:#113137}
+#visit-choice .ctl:hover{border-color:var(--accent);color:var(--accent)}
+#visit-settings{color:var(--accent);text-decoration:underline;text-underline-offset:3px;margin:1px 0 8px}
+@media(max-width:850px){#visit-choice{flex-direction:column;align-items:stretch;padding:13px}#visit-choice .ctl{font-size:12px;padding:0 5px}}
 </style></head>
 <body>
 <svg aria-hidden="true" style="position:absolute;width:0;height:0"><defs>
@@ -110,6 +118,13 @@ dialog::backdrop{background:#010a10d9;backdrop-filter:blur(4px)}body:has(dialog[
 <div class="plate" aria-hidden="true"><svg viewBox="0 0 180 140"><path d="M8 90Q24 77 40 90T72 90T104 90T136 90T168 90 M20 107Q33 97 46 107T72 107T98 107T124 107T150 107 M44 121Q55 113 66 121T88 121T110 121T132 121"/><circle cx="137" cy="29" r="6"/><circle cx="145" cy="14" r="3"/><circle cx="26" cy="54" r="4"/><circle cx="18" cy="41" r="2"/></svg><img id="art1" alt=""><img id="art2" alt=""></div>
 <div class="progress"><div class="stat"><div class="counter"><b class="digits" id="num">0</b><span class="total">/ 60</span> видов</div><div class="next" id="next"></div></div><div class="track" role="progressbar" aria-label="Собрано видов" aria-valuemin="0" aria-valuemax="60" aria-valuenow="0" id="bar"><span></span></div><div class="awards" id="awards"></div></div>
 </section>
+<aside id="visit-choice" aria-label="Статистика посещений" hidden>
+  <p><strong>Разрешишь собирать статистику?</strong> Яндекс Метрика использует cookie и получает данные об устройстве и визите. Так я узнаю, сколько людей открывают карту и откуда они приходят. Изменить выбор можно внизу страницы. <a href="https://yandex.ru/legal/confidential/ru/" target="_blank" rel="noopener noreferrer">Политика Яндекса</a></p>
+  <div class="actions">
+    <button type="button" class="ctl" id="visit-yes">Разрешить</button>
+    <button type="button" class="ctl" id="visit-no">Отказаться</button>
+  </div>
+</aside>
 </div>
 <noscript><div class="wrap warn">Распакуй файл и открой его в браузере с включённым JavaScript. В окне предпросмотра кнопки и карты могут не работать.</div></noscript>
 <div id="start"></div><div class="sticky"><div class="wrap strip">
@@ -125,6 +140,7 @@ dialog::backdrop{background:#010a10d9;backdrop-filter:blur(4px)}body:has(dialog[
 <div class="banner" id="milestone" hidden></div><div id="content"></div>
 <footer><div class="actions"><button class="minor" data-act="save"><svg><use href="#save"/></svg>Перенести или сбросить прогресс</button><button class="minor" data-act="top">Наверх <svg><use href="#up"/></svg></button></div>
 <p>Неофициальный путеводитель по Hollow Knight: Silksong — Sea of Sorrow. Игра и графика принадлежат Team Cherry. Версия 1.0 · 13.12.2026.</p>
+<button type="button" class="minor" id="visit-settings" aria-controls="visit-choice" hidden>Настройки статистики</button>
 <details><summary>Источники и обозначения</summary>
 <p>Порядок видов, места ловли, веса уловов и фрагменты карты — <a href="https://pharloomcalculator.com/reelbugs/" target="_blank" rel="noopener noreferrer">Pharloom Calculator</a> (игра 1.1.33339). Названия — <a href="https://hollowsilk.gg/ru/silksong/inventory/spindlefin/" target="_blank" rel="noopener noreferrer">HollowSilk</a>. Иконки — <a href="https://game-checklists.com/silksong/all-fish.html" target="_blank" rel="noopener noreferrer">Game Checklists</a>. Механики ловли — <a href="https://hollowknight.wiki/w/Linecaster" target="_blank" rel="noopener noreferrer">Hollow Knight Wiki</a>.</p>
 <p>Маршрут рассчитан на открытые локации. На картах видны и те комнаты, которые ты ещё не исследовал. Острова показаны отдельно. Доступность скамеек и транспорта зависит от прогресса. В карточках указаны водоёмы с координатами, без мест вне карты. Процент — оценка первого заброса по весам улова с нужной приманкой. В игре результат может отличаться.</p>
@@ -543,4 +559,89 @@ function onScroll(){const past=$('#start').getBoundingClientRect().top<=1;$('.st
 window.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('resize',onScroll,{passive:true});
 window.addEventListener('storage',e=>{if(e.key!==key)return;const s=decode(e.newValue||'');if(s){caught=s;progress();render();if(dialog.open)dialog.close();message('Прогресс обновлён в другой вкладке')}});
 progress();render();onScroll();
-</script></body></html>
+</script><script>
+// Only the public guide uses Metrica. The catch list stays in its own local store.
+(() => {
+  if (location.origin !== 'https://apeji.github.io' ||
+      !['/silksong-fishing/', '/silksong-fishing/index.html'].includes(location.pathname)) return;
+
+  const id = 115062749;
+  const preference = 'apeji.ss.fish.analytics.v1';
+  const notice = document.getElementById('visit-choice');
+  const settings = document.getElementById('visit-settings');
+  const yes = document.getElementById('visit-yes');
+  const no = document.getElementById('visit-no');
+  let active = false;
+  let loader;
+  let loaded = false;
+  function queue() { (queue.a = queue.a || []).push(arguments); }
+
+  function enable() {
+    if (active) return;
+    if (!loader) {
+      window.ym = window.ym || queue;
+      window.ym.l = Date.now();
+      loader = document.createElement('script');
+      loader.async = true;
+      loader.src = 'https://mc.yandex.ru/metrika/tag.js?id=' + id;
+      loader.onload = () => { loaded = true; };
+      loader.onerror = () => {
+        queue.a = [];
+        active = false;
+        loader.remove();
+        loader = null;
+      };
+      document.head.appendChild(loader);
+    }
+    active = true;
+    window.ym(id, 'init', {
+      ssr: true, webvisor: false, clickmap: false, trackLinks: false,
+      trackHash: false, ecommerce: false, disableYtm: true, accurateTrackBounce: false
+    });
+  }
+
+  function disable() {
+    if (!active) return;
+    active = false;
+    // Cancel a pending init if consent changes while the library is in flight.
+    if (!loaded && window.ym === queue) queue.a = [];
+    else if (typeof window.ym === 'function') window.ym(id, 'destruct');
+  }
+
+  function apply(value) {
+    const allowed = value === 'yes';
+    const chosen = allowed || value === 'no';
+    settings.hidden = false;
+    settings.textContent = 'Настройки статистики' + (chosen ? (allowed ? ' · разрешена' : ' · отключена') : '');
+    yes.textContent = allowed ? 'Оставить' : 'Разрешить';
+    no.textContent = allowed ? 'Отключить' : 'Отказаться';
+    notice.hidden = chosen;
+    if (allowed) enable();
+    else disable();
+  }
+  function choose(value) {
+    try { localStorage.setItem(preference, value); } catch { /* Current page only. */ }
+    apply(value);
+    if (notice.parentElement === settings.parentElement) settings.focus({preventScroll:true});
+  }
+  function restore() {
+    let saved;
+    try { saved = localStorage.getItem(preference); } catch { /* Ask before loading. */ }
+    apply(saved);
+  }
+  settings.onclick = () => {
+    settings.after(notice);
+    notice.hidden = false;
+    notice.scrollIntoView({block:'nearest'});
+    yes.focus({preventScroll:true});
+  };
+  yes.onclick = () => choose('yes');
+  no.onclick = () => choose('no');
+  window.addEventListener('storage', e => {
+    if (e.key === preference || e.key === null) restore();
+  });
+  window.addEventListener('pageshow', e => { if (e.persisted) restore(); });
+  restore();
+})();
+</script>
+</body></html>
